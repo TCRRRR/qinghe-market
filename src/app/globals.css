@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f1e6;
+  --color-cream: #fbf8f0;
+  --color-ink: #1d2a23;
+  --color-ink-soft: #46534a;
+  --color-muted: #7c8278;
+  --color-line: #e3ddcc;
+  --color-brand: #215c43;
+  --color-brand-deep: #163d2d;
+  --color-brand-soft: #e2ecdf;
+  --color-amber: #dc9a35;
+  --color-clay: #c26a47;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong",
+    "SimSun", serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-floaty: floaty 7s ease-in-out infinite;
+  --animate-floaty-slow: floaty 10s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #d8e6d0;
+    color: #173f2f;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* 纸质纹理：低对比度的暖色光斑，避免纯色背景过于扁平 */
+.paper-texture {
+  background-image:
+    radial-gradient(900px 480px at 12% -10%, rgba(255, 255, 255, 0.85), transparent 65%),
+    radial-gradient(700px 420px at 92% 8%, rgba(226, 236, 223, 0.75), transparent 62%),
+    radial-gradient(600px 500px at 50% 110%, rgba(237, 222, 197, 0.45), transparent 65%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(33, 92, 67, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.surface {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-line);
+}
+
+.surface-card {
+  background-color: var(--color-cream);
+  border: 1px solid rgba(227, 221, 204, 0.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 40px -30px rgba(29, 42, 35, 0.45);
+}
+
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: #c9c1a9;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 26px 50px -32px rgba(29, 42, 35, 0.55);
+}
+
+.text-shadow-soft {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.prose-cn p {
+  margin-bottom: 0.9rem;
+  line-height: 1.9;
+}
+
+.prose-cn p:last-child {
+  margin-bottom: 0;
+}
