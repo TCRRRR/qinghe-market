@@ -21,9 +21,8 @@ export default async function AdminPage() {
           </span>
           <h1 className="mt-5 font-serif text-2xl font-bold">这里是管理员区域</h1>
           <p className="mt-2 text-sm leading-6 text-muted">
-            当前账号没有管理权限。如果你想体验后台功能，可以使用演示管理员账号登录：
-            <br />
-            <span className="font-mono text-xs text-ink-soft">admin@qinghe.edu / admin123</span>
+            当前账号没有管理权限。后台仅对管理员开放；课程演示时可在 README
+            的「演示账号」中查看管理员账号并切换登录。
           </p>
           <div className="mt-6 flex justify-center gap-2">
             <Link
