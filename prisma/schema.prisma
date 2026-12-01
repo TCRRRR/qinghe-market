@@ -1,0 +1,94 @@
+// 青禾集市 · 数据库模型
+// Prisma + SQLite：用户、分类、闲置、收藏、评论
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  avatar    String   @default("🌱")
+  campus    String   @default("未填写校区")
+  bio       String   @default("")
+  role      String   @default("USER") // USER | ADMIN
+  createdAt DateTime @default(now())
+
+  listings  Listing[]
+  favorites Favorite[]
+  comments  Comment[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  emoji    String
+  sort     Int       @default(0)
+  listings Listing[]
+}
+
+model Listing {
+  id            String   @id @default(cuid())
+  title         String
+  description   String
+  price         Int
+  originalPrice Int?
+  condition     String   @default("GOOD") // NEW | LIKE_NEW | GOOD | FAIR
+  status        String   @default("AVAILABLE") // AVAILABLE | RESERVED | SOLD
+  emoji         String   @default("📦")
+  gradient      Int      @default(0)
+  tags          String   @default("")
+  contact       String   @default("")
+  campus        String   @default("")
+  views         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sellerId   String
+  seller     User     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  favorites Favorite[]
+  comments  Comment[]
+
+  @@index([categoryId])
+  @@index([sellerId])
+  @@index([status])
+}
+
+model Favorite {
+  userId    String
+  listingId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listingId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  @@index([listingId])
+}
