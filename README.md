@@ -541,6 +541,12 @@ const favorited = await prisma.$transaction(async (tx) => {
 
 ---
 
+## 十二、许可证
+
+本项目沿用仓库中的《木兰宽松许可证，第 2 版》（Mulan PSL v2），详见 [LICENSE](LICENSE)。
+
+---
+
 <p align="center">
   <sub>青禾集市 · 让闲置，再发芽 🌱</sub>
 </p>
